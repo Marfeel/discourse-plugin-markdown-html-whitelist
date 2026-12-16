@@ -1,3 +1,8 @@
+const ALLOWED_FORM_ACTIONS = ["https://hub.marfeel.com/signup"];
+
+const isAllowedFormAction = (tag, name, value) =>
+  tag === "form" && name === "action" && ALLOWED_FORM_ACTIONS.includes(value);
+
 export function setup(helper) {
   helper.allowList([
     "span.chcklst-stroked",
@@ -10,10 +15,10 @@ export function setup(helper) {
     "select[name]",
     "option",
     "option[value]",
-    "form[action]",
+    "form",
     "submit",
     "button[type]",
-    "form[method]",
+    "form[method=GET]",
     "input[type]",
     "input[min]",
     "input[max]",
@@ -28,4 +33,6 @@ export function setup(helper) {
     "summary",
     "summary[id]",
   ]);
+
+  helper.allowList({ custom: isAllowedFormAction });
 }
